@@ -41,9 +41,13 @@ After your instance is stopped, you can modify your security group. You do not n
   
 < Insert image here >  
    
-  
+   
 ## 2. Disable all ports that are not in use.  
+_I'm not too sure what this is referring to- where could these ports be coming from?_  
+  
 ## 3. Internet facing ports opened must be audited.  
+When setting up your machine, there is an option to allow for HTTP or HTTPS access to your EC2 instance. _Unless there's something else they're referring to?_  
+  
 ## 4. EBS has to be encrypted with at least default encryption.  
 ## 5. Inbound traffic must be encrypted, with at least TLS v1.2 and HTTPS  
 ## 6. System logs must be enabled, stored for minimum 1 year  
@@ -59,9 +63,15 @@ After your instance is stopped, you can modify your security group. You do not n
 ## 10. Install anti-virus program with latest signatures to protect against malicious programs. E.g. ClamAV.  
 # DO NOT:  
 ## 1. Use 0.0.0.0/0 if the instance is not to be public facing.  
+See [point 1](https://github.com/scgeiger/awswiki/wiki/EC2-Best-Practices#a-ssh-access-must-be-restricted-no-source-of-00000) above.  
+  
 ## 2. Use “All traffic” where all ports are opened whenever possible.  
+_Not sure where this comes in- referring to HTTP or HTTPS access?_  
+  
 ## 3. Share any credentials    
-This pretty much goes without saying. Your keypairs are what let you get into your machine, and will have a .pem or .ppk extension. Don't share it. Your username and password are what allow you to log into the AWS console. Don't share them. Your access key was given to you when you were assigned an IAM role and allows you to configure your account from within your EC2 instance. Don't share it.  
+This pretty much goes without saying. Your keypairs are what let you get into your machine, and will have a .pem or .ppk extension. Don't share them. Your username and password are what allow you to log into the AWS console. Don't share them. Your access key was given to you when you were assigned an IAM role and allows you to configure your account from within your EC2 instance. Don't share it.  
 Not sure? Don't share it.  
     
 ## 4. Use default security groups  
+The security groups are what allow you to access your machine from different IP addresses. Do not use the default security group- select or customise your own. For more information, see [point 1](https://github.com/scgeiger/awswiki/wiki/EC2-Best-Practices#a-ssh-access-must-be-restricted-no-source-of-00000) above. _This is redundant, can combine with DONOT1_  
+  

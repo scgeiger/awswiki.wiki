@@ -1,4 +1,4 @@
-#**AWS EC2**
+#AWS EC2  
 ***
 [Console Interface](https://github.com/scgeiger/awswiki/wiki/EC2-on-the-Console)
 

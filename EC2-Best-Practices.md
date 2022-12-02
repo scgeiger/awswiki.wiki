@@ -23,7 +23,7 @@ i) Keep patch/update log(s) for at least 1 year.
 **DO NOT:**  
 1. Use 0.0.0.0/0 if the instance is not to be public facing.  
 2. Use “All traffic” where all ports are opened whenever possible.  
-3. Share any accounts / credentials, specifically keypairs, username, password  
+3. [Share any credentials](https://github.com/scgeiger/awswiki/wiki/EC2-Best-Practices#3-share-any-credentials)  
 4. Use default security groups  
 
 
@@ -60,8 +60,8 @@ After your instance is stopped, you can modify your security group. You do not n
 # DO NOT:  
 ## 1. Use 0.0.0.0/0 if the instance is not to be public facing.  
 ## 2. Use “All traffic” where all ports are opened whenever possible.  
-## 3. Share any accounts / credentials, specifically keypairs, username, passwords, or access keys  
+## 3. Share any credentials    
 This pretty much goes without saying. Your keypairs are what let you get into your machine, and will have a .pem or .ppk extension. Don't share it. Your username and password are what allow you to log into the AWS console. Don't share them. Your access key was given to you when you were assigned an IAM role and allows you to configure your account from within your EC2 instance. Don't share it.  
-When it doubt- don't share it.  
+Not sure? Don't share it.  
     
 ## 4. Use default security groups  

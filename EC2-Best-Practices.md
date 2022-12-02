@@ -1,29 +1,63 @@
+# Why should I care?
+Because GIS cares and we don't want to upset GIS. Below are the best practices as stipulated by GIS/A*STAR as of December 2022. Some are easier/more practical than others, but please do your best to adhere to these guidelines. Briefly, the guidelines are listed below, and then elaborated upon.
 
-# EC2 Best Practices
-DO: a) SSH access must be restricted, no source of 0.0.0.0/0.
-b) Disable all ports that are not in use.
-c) Internet facing ports opened must be audited.
-d) EBS has to be encrypted with at least default encryption.
-e) Inbound traffic must be encrypted, with at least TLS v1.2 and
-HTTPS
-f) System logs must be enabled, stored for minimum 1 year
-i) Auth/secure logs
-ii) Web server logs
-iii) Rsyslogs
-g) ELB, SSL and all resources must use safe ciphers, Key
-Algorithms and MAC protocols. Refer to this list:
-https://infosec.mozilla.org/guidelines/openssh
-h) Regular clean up of old/not in user resources (at least
-quarterly):
-i) Security groups
-ii) SSH key pairs.
-i) Patch, update and secure operating system in instance
-regularly or when major security vulnerability is found.
-i) Keep patch/update log(s) for at least 1 year.
-j) Install anti-virus program with latest signatures to protect
-against malicious programs. E.g. ClamAV.
-DO NOT: a) Use 0.0.0.0/0 if the instance is not to be public facing.
-b) Use “All traffic” where all ports are opened whenever possible.
-c) Share any accounts / credentials, specifically keypairs,
-username, password
-d) Use default security groups
+# Overview
+**DO:**   
+a) SSH access must be restricted, no source of 0.0.0.0/0.  
+b) Disable all ports that are not in use.  
+c) Internet facing ports opened must be audited.  
+d) EBS has to be encrypted with at least default encryption.  
+e) Inbound traffic must be encrypted, with at least TLS v1.2 and HTTPS  
+f) System logs must be enabled, stored for minimum 1 year  
+i) Auth/secure logs  
+ii) Web server logs  
+iii) Rsyslogs  
+g) ELB, SSL and all resources must use safe ciphers, Key Algorithms and MAC protocols.  
+h) Regular clean up of old/not in user resources (at least quarterly):  
+i) Security groups  
+ii) SSH key pairs.  
+i) Patch, update and secure operating system in instance regularly or when major security vulnerability is found. 
+i) Keep patch/update log(s) for at least 1 year.  
+j) Install anti-virus program with latest signatures to protect against malicious programs. E.g. ClamAV.  
+
+**DO NOT:**  
+a) Use 0.0.0.0/0 if the instance is not to be public facing.  
+b) Use “All traffic” where all ports are opened whenever possible.  
+c) Share any accounts / credentials, specifically keypairs, username, password  
+d) Use default security groups  
+
+
+# DO 
+## a) SSH access must be restricted, no source of 0.0.0.0/0.  
+SSH from anywhere (0.0.0.0/0) is convenient, but not secure. The new best practices stipulates that access to your machine needs to be specific. This can be done by selecting specific **security groups**.  
+  
+< insert photo here >  
+  
+You can select either an existing security group (already configured), or you can create your own. Select a group that contains the IP addresses you most often frequent (home, GIS, or another institution).   
+
+## b) Disable all ports that are not in use.  
+## c) Internet facing ports opened must be audited.  
+## d) EBS has to be encrypted with at least default encryption.  
+## e) Inbound traffic must be encrypted, with at least TLS v1.2 and
+HTTPS  
+## f) System logs must be enabled, stored for minimum 1 year  
+### i) Auth/secure logs  
+### ii) Web server logs  
+### iii) Rsyslogs  
+## g) ELB, SSL and all resources must use safe ciphers, Key
+Algorithms and MAC protocols. Refer to this [list.](https://infosec.mozilla.org/guidelines/openssh)  
+## h) Regular clean up of old/not in user resources (at least
+quarterly):  
+### i) Security groups  
+### ii) SSH key pairs.  
+## i) Patch, update and secure operating system in instance
+regularly or when major security vulnerability is found.  
+### i) Keep patch/update log(s) for at least 1 year.  
+## j) Install anti-virus program with latest signatures to protect
+against malicious programs. E.g. ClamAV.  
+# DO NOT:  
+a) Use 0.0.0.0/0 if the instance is not to be public facing.  
+b) Use “All traffic” where all ports are opened whenever possible.  
+c) Share any accounts / credentials, specifically keypairs,  
+username, password  
+d) Use default security groups  

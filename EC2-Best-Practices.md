@@ -42,29 +42,26 @@ After your instance is stopped, you can modify your security group. You do not n
 < Insert image here >  
    
   
-## b) Disable all ports that are not in use.  
-## c) Internet facing ports opened must be audited.  
-## d) EBS has to be encrypted with at least default encryption.  
-## e) Inbound traffic must be encrypted, with at least TLS v1.2 and
-HTTPS  
-## f) System logs must be enabled, stored for minimum 1 year  
+## 2. Disable all ports that are not in use.  
+## 3. Internet facing ports opened must be audited.  
+## 4. EBS has to be encrypted with at least default encryption.  
+## 5. Inbound traffic must be encrypted, with at least TLS v1.2 and HTTPS  
+## 6. System logs must be enabled, stored for minimum 1 year  
 ### i) Auth/secure logs  
 ### ii) Web server logs  
 ### iii) Rsyslogs  
-## g) ELB, SSL and all resources must use safe ciphers, Key
-Algorithms and MAC protocols. Refer to this [list.](https://infosec.mozilla.org/guidelines/openssh)  
-## h) Regular clean up of old/not in user resources (at least
-quarterly):  
+## 7. ELB, SSL and all resources must use safe ciphers, Key Algorithms and MAC protocols. Refer to this [list.](https://infosec.mozilla.org/guidelines/openssh)  
+## 8. Regular clean up of old/not in user resources (at least quarterly):  
 ### i) Security groups  
 ### ii) SSH key pairs.  
-## i) Patch, update and secure operating system in instance
-regularly or when major security vulnerability is found.  
+## 9. Patch, update and secure operating system in instance regularly or when major security vulnerability is found.  
 ### i) Keep patch/update log(s) for at least 1 year.  
-## j) Install anti-virus program with latest signatures to protect
-against malicious programs. E.g. ClamAV.  
+## 10. Install anti-virus program with latest signatures to protect against malicious programs. E.g. ClamAV.  
 # DO NOT:  
-a) Use 0.0.0.0/0 if the instance is not to be public facing.  
-b) Use “All traffic” where all ports are opened whenever possible.  
-c) Share any accounts / credentials, specifically keypairs,  
-username, password  
-d) Use default security groups  
+##1. Use 0.0.0.0/0 if the instance is not to be public facing.  
+##2. Use “All traffic” where all ports are opened whenever possible.  
+##3. Share any accounts / credentials, specifically keypairs, username, passwords, or access keys  
+This pretty much goes without saying. Your keypairs are what let you get into your machine, and will have a .pem or .ppk extension. Don't share it. Your username and password are what allow you to log into the AWS console. Don't share them. Your access key was given to you when you were assigned an IAM role and allows you to configure your account from within your EC2 instance. Don't share it.  
+When it doubt- don't share it.  
+    
+##4. Use default security groups  

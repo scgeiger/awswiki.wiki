@@ -58,10 +58,10 @@ After your instance is stopped, you can modify your security group. You do not n
 ### i) Keep patch/update log(s) for at least 1 year.  
 ## 10. Install anti-virus program with latest signatures to protect against malicious programs. E.g. ClamAV.  
 # DO NOT:  
-##1. Use 0.0.0.0/0 if the instance is not to be public facing.  
-##2. Use “All traffic” where all ports are opened whenever possible.  
-##3. Share any accounts / credentials, specifically keypairs, username, passwords, or access keys  
+## 1. Use 0.0.0.0/0 if the instance is not to be public facing.  
+## 2. Use “All traffic” where all ports are opened whenever possible.  
+## 3. Share any accounts / credentials, specifically keypairs, username, passwords, or access keys  
 This pretty much goes without saying. Your keypairs are what let you get into your machine, and will have a .pem or .ppk extension. Don't share it. Your username and password are what allow you to log into the AWS console. Don't share them. Your access key was given to you when you were assigned an IAM role and allows you to configure your account from within your EC2 instance. Don't share it.  
 When it doubt- don't share it.  
     
-##4. Use default security groups  
+## 4. Use default security groups  

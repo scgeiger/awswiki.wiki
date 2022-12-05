@@ -45,10 +45,16 @@ After your instance is stopped, you can modify your security group. You do not n
 ## 2. Disable all ports that are not in use.  
 _I'm not too sure what this is referring to- where could these ports be coming from?_  
   
+  
 ## 3. Internet facing ports opened must be audited.  
 When setting up your machine, there is an option to allow for HTTP or HTTPS access to your EC2 instance. _Unless there's something else they're referring to?_  
   
-## 4. EBS has to be encrypted with at least default encryption.  
+  
+## 4. Elastic block storage has to be encrypted with at least default encryption.  
+When attaching elastic block storage to your instance (EBS), it must be encrypted. Check the "Encrypt this volume" box, and then select a custom or default AWS key. Remember this key. Don't lose it. _Are we allowed to use the default key? Unlikely, but confirm_
+<insert image here>  
+  
+  
 ## 5. Inbound traffic must be encrypted, with at least TLS v1.2 and HTTPS  
 ## 6. System logs must be enabled, stored for minimum 1 year  
 ### i) Auth/secure logs  

@@ -1,4 +1,4 @@
-Home 🏡  
+[Home 🏡](https://github.com/scgeiger/awswiki/wiki)  
   
 AWS EC2 🖥    
 * [Introduction to EC2](https://github.com/scgeiger/awswiki/wiki/EC2-on-the-Console)🚧  

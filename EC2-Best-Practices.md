@@ -21,25 +21,25 @@ i) [Keep patch/update log(s) for at least 1 year.](https://github.com/scgeiger/a
 10. [Install anti-virus program with latest signatures to protect against malicious programs. E.g. ClamAV.](https://github.com/scgeiger/awswiki/wiki/EC2-Best-Practices#10-install-anti-virus-program-with-latest-signatures-to-protect-against-malicious-programs-eg-clamav)  
 
 **DO NOT:**  
-1. Use 0.0.0.0/0 if the instance is not to be public facing.  
-2. Use “All traffic” where all ports are opened whenever possible.  
+1. [Use 0.0.0.0/0 if the instance is not to be public facing.](https://github.com/scgeiger/awswiki/wiki/EC2-Best-Practices#1-use-00000-if-the-instance-is-not-to-be-public-facing)  
+2. [Use “All traffic” where all ports are opened whenever possible.](https://github.com/scgeiger/awswiki/wiki/EC2-Best-Practices#2-use-all-traffic-where-all-ports-are-opened-whenever-possible)  
 3. [Share any credentials](https://github.com/scgeiger/awswiki/wiki/EC2-Best-Practices#3-share-any-credentials)  
-4. Use default security groups  
+4. [Use default security groups.](https://github.com/scgeiger/awswiki/wiki/EC2-Best-Practices#4-use-default-security-groups)  
 
 
 # DO 
 ## 1. SSH access must be restricted, no source of 0.0.0.0/0.  
-SSH from anywhere (0.0.0.0/0) is convenient, but not secure. Access to your machine needs to be specific; this can be done by selecting specific **security groups**.  
+SSH from anywhere (0.0.0.0/0) is convenient, but not secure. Access to your machine needs to be specific; this can be done by selecting the proper **security groups**. You encounter this setting when you first set up an EC2 instance.  
+
+![awswiki-secgroup-1](https://user-images.githubusercontent.com/45379939/206081171-14b48b9b-a3c0-439f-8211-dbb0b75f0e01.png)
   
-< insert image here >  
+You can select either an existing security group (already configured), or you can [create your own](https://github.com/scgeiger/awswiki/wiki/Creating-a-custom-security-group). Select a group that contains the IP addresses you most often frequent (home, GIS, or another institution). You can check the security group of your machine by navigating to your instance on the console and checking the "Security" tab. 
   
-You can select either an existing security group (already configured), or you can create your own. Select a group that contains the IP addresses you most often frequent (home, GIS, or another institution). You can check the security group of your machine by navigating to your instance on the console and checking the "Security" tab. 
-  
-< Insert image here >  
+![awswiki-ec2bp-1](https://user-images.githubusercontent.com/45379939/206082411-eb2e5cfc-6ca4-49fe-81af-9542d6470a7f.png)  
   
 After your instance is stopped, you can modify your security group. You do not need to remake your instance.  
-  
-< Insert image here >  
+    
+![awswiki-ec2bp-2](https://user-images.githubusercontent.com/45379939/206082740-9a04d176-7991-49dd-bbcd-97520aafdb8b.png)
    
    
 ## 2. Disable all ports that are not in use.  

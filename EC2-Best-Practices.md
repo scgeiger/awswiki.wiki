@@ -42,9 +42,8 @@ After your instance is stopped, you can modify your security group. You do not n
 ![awswiki-ec2bp-2](https://user-images.githubusercontent.com/45379939/206082740-9a04d176-7991-49dd-bbcd-97520aafdb8b.png)
    
    
-## 2. Disable all ports that are not in use.  
-_I'm not too sure what this is referring to- where could these ports be coming from?_  
-When setting up your machine, you can give it multiple ports of access. By default, we typically only use ssh as an inbound port. Other ports could allow web access, SQL access, etc. If you are not using a port to access your machine, remove its permissions. _Do not select "All Traffic" for obvious reasons_.
+## 2. Disable all ports that are not in use.    
+When setting up your machine, you can give it multiple ports of access. By default, we typically only use ssh as an inbound port. Other ports could allow web access, SQL access, etc. If you are not using a port to access your machine, remove its permissions. _**Do not** select "All Traffic" for obvious reasons_.
 
 ![awswiki-ec2bp-3](https://user-images.githubusercontent.com/45379939/206084998-9e62ab94-d3f3-4f18-8175-7bebec732628.png)
   
@@ -56,8 +55,9 @@ When setting up your machine, there is an option to allow for HTTP or HTTPS acce
   
   
 ## 4. Elastic block storage has to be encrypted with at least default encryption.  
-When attaching elastic block storage to your instance (EBS), it must be encrypted. Check the "Encrypt this volume" box, and then select a custom or default AWS key. Remember this key. Don't lose it. _Are we allowed to use the default key? Unlikely, but confirm_  
-<insert image here>  
+When attaching elastic block storage to your instance (EBS), it must be encrypted. Check the "Encrypt this volume" box, and then select a custom or default AWS key. **Save the key information somewhere secure.** _Are we allowed to use the default key?_  
+  
+![awswiki-ebsbp-5](https://user-images.githubusercontent.com/45379939/206089089-8964947e-e681-4d35-a1e1-46837c123816.png)  
   
   
 ## 5. Inbound traffic must be encrypted, with at least TLS v1.2 and HTTPS  

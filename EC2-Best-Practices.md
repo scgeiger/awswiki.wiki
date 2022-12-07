@@ -31,33 +31,33 @@ i) [Keep patch/update log(s) for at least 1 year.](https://github.com/scgeiger/a
 ## 1. SSH access must be restricted, no source of 0.0.0.0/0.  
 SSH from anywhere (0.0.0.0/0) is convenient, but not secure. Access to your machine needs to be specific; this can be done by selecting the proper **security groups**. You encounter this setting when you first set up an EC2 instance.  
 
-![awswiki-secgroup-1](https://user-images.githubusercontent.com/45379939/206081171-14b48b9b-a3c0-439f-8211-dbb0b75f0e01.png)
+![awswiki-secgroup-1]
   
 You can select either an existing security group (already configured), or you can [create your own](https://github.com/scgeiger/awswiki/wiki/Creating-a-custom-security-group). Select a group that contains the IP addresses you most often frequent (home, GIS, or another institution). You can check the security group of your machine by navigating to your instance on the console and checking the "Security" tab. 
   
-![awswiki-ec2bp-1](https://user-images.githubusercontent.com/45379939/206082411-eb2e5cfc-6ca4-49fe-81af-9542d6470a7f.png)  
+![awswiki-ec2bp-1]
   
 After your instance is stopped, you can modify your security group. You do not need to remake your instance.  
     
-![awswiki-ec2bp-2](https://user-images.githubusercontent.com/45379939/206082740-9a04d176-7991-49dd-bbcd-97520aafdb8b.png)
+![awswiki-ec2bp-2]
    
    
 ## 2. Disable all ports that are not in use.    
 When setting up your machine, you can give it multiple ports of access. By default, we typically only use ssh as an inbound port. Other ports could allow web access, SQL access, etc. If you are not using a port to access your machine, remove its permissions. _**Do not** select "All Traffic" for obvious reasons_.
 
-![awswiki-ec2bp-3](https://user-images.githubusercontent.com/45379939/206084998-9e62ab94-d3f3-4f18-8175-7bebec732628.png)
+![awswiki-ec2bp-3]
   
   
 ## 3. Internet facing ports opened must be audited.  
 When setting up your machine, there is an option to allow for HTTP or HTTPS access to your EC2 instance (either on the default screen or in the extended network settings options. If you choose to allow web access to your machine, you must request access by _______.
   
-![awswiki-ec2bp-4](https://user-images.githubusercontent.com/45379939/206085836-07268e67-da12-4ce3-b8c1-342f8462be18.png)  
+![awswiki-ec2bp-4]  
   
   
 ## 4. Elastic block storage has to be encrypted with at least default encryption.  
 When attaching elastic block storage to your instance (EBS), it must be encrypted. Check the "Encrypt this volume" box, and then select a custom or default AWS key. **Save the key information somewhere secure.** _Are we allowed to use the default key?_  
   
-![awswiki-ebsbp-5](https://user-images.githubusercontent.com/45379939/206089089-8964947e-e681-4d35-a1e1-46837c123816.png)  
+![awswiki-ebsbp-5]
   
   
 ## 5. Inbound traffic must be encrypted, with at least TLS v1.2 and HTTPS  

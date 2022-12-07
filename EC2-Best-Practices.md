@@ -16,7 +16,7 @@ iii) [Rsyslogs](https://github.com/scgeiger/awswiki/wiki/EC2-Best-Practices#iii-
 8. [Regular clean up of old/not in user resources (at least quarterly):](https://github.com/scgeiger/awswiki/wiki/EC2-Best-Practices#8-regular-clean-up-of-oldnot-in-user-resources-at-least-quarterly)  
 i) [Security groups](https://github.com/scgeiger/awswiki/wiki/EC2-Best-Practices#i-security-groups)  
 ii) [SSH key pairs.](https://github.com/scgeiger/awswiki/wiki/EC2-Best-Practices#ii-ssh-key-pairs)  
-9. [Patch, update and secure operating system in instance regularly or when major security vulnerability is found.](https://github.com/scgeiger/awswiki/wiki/EC2-Best-Practices#9-patch-update-and-secure-operating-system-in-instance-regularly-or-when-major-security-vulnerability-is-found) 
+9. [Patch, update and secure operating system in instance regularly or when major security vulnerability is found.](https://github.com/scgeiger/awswiki/wiki/EC2-Best-Practices#9-patch-update-and-secure-operating-system-in-instance-regularly-or-when-major-security-vulnerability-is-found)   
 i) [Keep patch/update log(s) for at least 1 year.](https://github.com/scgeiger/awswiki/wiki/EC2-Best-Practices#i-keep-patchupdate-logs-for-at-least-1-year)  
 10. [Install anti-virus program with latest signatures to protect against malicious programs. E.g. ClamAV.](https://github.com/scgeiger/awswiki/wiki/EC2-Best-Practices#10-install-anti-virus-program-with-latest-signatures-to-protect-against-malicious-programs-eg-clamav)  
 
@@ -44,10 +44,15 @@ After your instance is stopped, you can modify your security group. You do not n
    
 ## 2. Disable all ports that are not in use.  
 _I'm not too sure what this is referring to- where could these ports be coming from?_  
+When setting up your machine, you can give it multiple ports of access. By default, we typically only use ssh as an inbound port. Other ports could allow web access, SQL access, etc. If you are not using a port to access your machine, remove its permissions. _Do not select "All Traffic" for obvious reasons_.
+
+![awswiki-ec2bp-3](https://user-images.githubusercontent.com/45379939/206084998-9e62ab94-d3f3-4f18-8175-7bebec732628.png)
   
   
 ## 3. Internet facing ports opened must be audited.  
-When setting up your machine, there is an option to allow for HTTP or HTTPS access to your EC2 instance. _Unless there's something else they're referring to?_  
+When setting up your machine, there is an option to allow for HTTP or HTTPS access to your EC2 instance (either on the default screen or in the extended network settings options. If you choose to allow web access to your machine, you must request access by _______.
+  
+![awswiki-ec2bp-4](https://user-images.githubusercontent.com/45379939/206085836-07268e67-da12-4ce3-b8c1-342f8462be18.png)  
   
   
 ## 4. Elastic block storage has to be encrypted with at least default encryption.  
